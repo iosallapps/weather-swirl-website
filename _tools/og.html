@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- The preview card, 1200 x 630. Open with ?ro for Romanian. -->
+<html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="/styles.css">
+<style>
+body { width: 1200px; height: 630px; overflow: hidden; background: var(--ocean); color: #fff; position: relative; }
+.pic { position: absolute; right: 0; top: 0; width: 820px; height: 630px; object-fit: cover; object-position: 50% 42%; }
+body::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ocean) 34%, rgb(6 26 44 / 0.7) 50%, transparent 78%); }
+.w { position: absolute; z-index: 1; left: 64px; top: 64px; bottom: 60px; width: 700px; display: flex; flex-direction: column; justify-content: space-between; }
+h1 { font-size: 68px; }
+.b { display: flex; align-items: center; gap: 20px; font: 700 32px/1 var(--wide); font-stretch: 125%; }
+.b img { width: 76px; height: 76px; border-radius: 18px; }
+</style>
+<img class="pic" src="/img/storm-wide-1080.webp" alt="">
+<div class="w"><div class="b"><img src="/img/icon-256.webp" alt="">Weather Swirl</div><h1>See the weather before it reaches you.</h1></div>
+<script>if (location.search === "?ro") document.querySelector("h1").textContent = "Vezi vremea înainte să ajungă la tine."</script>
+</html>
