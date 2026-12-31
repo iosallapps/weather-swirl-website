@@ -2,7 +2,7 @@
 
 PRIVACY = """
 <h2>Pe scurt</h2>
-<p>Weather Swirl nu are cont, nu are reclame și nu te urmărește în alte aplicații sau pe alte site-uri. Nu vindem nimic despre tine. Localitățile, unitățile și alertele tale sunt păstrate pe iPhone.</p>
+<p>Weather Swirl nu are cont. Localitățile, unitățile și alertele tale sunt păstrate pe iPhone.</p>
 <p>Ca să îți arate vremea, aplicația trebuie să întrebe servicii meteo și de hărți despre un loc. Google Firebase numără cum e folosită aplicația și unde dă erori: în Europa doar după ce spui da, în rest până oprești tu. RevenueCat și Apple se ocupă de achiziții. Pagina aceasta spune ce primește fiecare.</p>
 <h2>Cine răspunde</h2>
 <p>Weather Swirl este făcută și publicată de <strong>{dev}</strong> („noi”), care răspunde de datele personale descrise aici. Scrie la <a href="mailto:{mail}">{mail}</a>.</p>
@@ -26,7 +26,7 @@ PRIVACY = """
 <p>Localitățile, unitățile, alertele alese, ultima prognoză și textele widgeturilor sunt păstrate pe iPhone. Tot acolo sunt calculate sfaturile și alertele. Dacă ștergi aplicația, dispar de pe telefon. Pot rămâne în copiile de siguranță făcute de tine.</p>
 <h2>Cum numărăm folosirea aplicației (Google Firebase Analytics)</h2>
 <p>Ca să vedem ce merge și ce nu, aplicația poate număra ce ecrane și ce pași sunt folosiți, dacă locația și notificările au fost permise și când sunt arătate, cumpărate sau refuzate abonamentele. Mai notează dacă folosești versiunea gratuită, o perioadă de probă, un abonament sau dacă ai avut unul. Nu conține niciodată numele, localitățile sau poziția ta, nici ceva scris de tine.</p>
-<p>Firebase adaugă un identificator la întâmplare pentru această copie a aplicației, modelul de iPhone, versiunea de iOS și a aplicației, limba și o țară sau un oraș estimate de Google din adresa IP. Identificatorul de publicitate nu este folosit.</p>
+<p>Firebase adaugă un identificator la întâmplare pentru această copie a aplicației, modelul de iPhone, versiunea de iOS și a aplicației, limba și o țară sau un oraș estimate de Google din adresa IP.</p>
 <h2>Rapoartele de erori (Google Firebase Crashlytics)</h2>
 <p>Dacă aplicația dă o eroare, Crashlytics primește detaliile tehnice ale erorii, modelul de iPhone, versiunea de iOS și a aplicației și un identificator pentru această copie a aplicației. Le folosim doar ca să găsim și să reparăm defecte.</p>
 <h2>Alegerea ta despre numărare și rapoarte</h2>
@@ -65,7 +65,7 @@ PRIVACY = """
 <h2>Copiii</h2>
 <p>Aplicația nu se adresează copiilor sub 13 ani sau sub 16 ani, unde legea cere această vârstă, și nu colectăm cu bună știință datele lor.</p>
 <h2>Drepturile tale</h2>
-<p>În funcție de țara în care locuiești, poți întreba ce date există despre tine, poți primi o copie, poți cere corectarea sau ștergerea lor, poți limita sau refuza folosirea lor și îți poți retrage consimțământul. Nu vindem și nu dăm mai departe date personale pentru publicitate. Folosirea acestor drepturi nu te costă nimic.</p>
+<p>În funcție de țara în care locuiești, poți întreba ce date există despre tine, poți primi o copie, poți cere corectarea sau ștergerea lor, poți limita sau refuza folosirea lor și îți poți retrage consimțământul. Folosirea acestor drepturi nu te costă nimic.</p>
 <p>Nu există cont, deci nu te putem găsi după nume în Firebase sau RevenueCat. Scrie la <a href="mailto:{mail}">{mail}</a>, îți spunem ce se poate găsi și te ajutăm. În SEE și Regatul Unit poți depune și o plângere la autoritatea pentru protecția datelor.</p>
 <h2>Modificări</h2>
 <p>Dacă politica se schimbă, se schimbă și data de sus, iar orice folosire nouă a datelor va fi descrisă aici.</p>

@@ -2,7 +2,7 @@
 
 PRIVACY = """
 <h2>In short</h2>
-<p>Weather Swirl has no account, no ads and no tracking across other apps or websites. Nothing about you is sold. Your towns, units and alerts are kept on your iPhone.</p>
+<p>Weather Swirl has no account. Your towns, units and alerts are kept on your iPhone.</p>
 <p>To show you the weather, the app has to ask weather and map services about a place. Google Firebase counts how the app is used and where it fails: in Europe only after you say yes, elsewhere until you turn it off. RevenueCat and Apple handle purchases. This page says what each of them receives.</p>
 <h2>Who is responsible</h2>
 <p>Weather Swirl is made and published by <strong>{dev}</strong> ("we"), who is responsible for the personal data described here. Write to <a href="mailto:{mail}">{mail}</a>.</p>
@@ -26,7 +26,7 @@ PRIVACY = """
 <p>Your towns, units, alert choices, the last forecast and the widget texts are stored on your iPhone. The advice and the alerts are worked out there. Delete the app and they are gone from it. Your own iPhone backups may still contain them.</p>
 <h2>Counting how the app is used (Google Firebase Analytics)</h2>
 <p>To see what works and what does not, the app can count which screens and steps are used, whether location and notifications were allowed, and when plans are shown, bought or not bought. It also notes whether you are on the free version, a trial, a plan, or had one before. It never contains your name, your towns, your position or anything you type.</p>
-<p>Firebase adds a random identifier for this copy of the app, your iPhone model, iOS and app version, language, and a country or city that Google estimates from your IP address. The advertising identifier is not used.</p>
+<p>Firebase adds a random identifier for this copy of the app, your iPhone model, iOS and app version, language, and a country or city that Google estimates from your IP address.</p>
 <h2>Crash reports (Google Firebase Crashlytics)</h2>
 <p>If the app fails, Crashlytics receives the technical details of the failure, your iPhone model, iOS and app version, and an identifier for this copy of the app. We use them only to find and fix faults.</p>
 <h2>Your choice about counting and crash reports</h2>
@@ -65,7 +65,7 @@ PRIVACY = """
 <h2>Children</h2>
 <p>The app is not aimed at children under 13, or under 16 where the law sets that age, and we do not knowingly collect their data.</p>
 <h2>Your rights</h2>
-<p>Depending on where you live, you can ask what data is held about you, get a copy, have it corrected or deleted, limit or object to its use, and take back your consent. We do not sell or share personal data for advertising. Using these rights costs you nothing.</p>
+<p>Depending on where you live, you can ask what data is held about you, get a copy, have it corrected or deleted, limit or object to its use, and take back your consent. Using these rights costs you nothing.</p>
 <p>There is no account, so we cannot find you by name in Firebase or RevenueCat. Write to <a href="mailto:{mail}">{mail}</a> and we will tell you what can be found and help you. In the EEA and the United Kingdom you can also complain to your data protection authority.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top changes too, and new uses of data are described here.</p>

@@ -11,7 +11,7 @@ CONTACT = "iosallapps@gmail.com"
 DEVELOPER = "Darius Cirjan"
 UPDATED = {"en": "31 December 2026", "ro": "31 decembrie 2026"}
 LASTMOD = "2026-12-31"
-VERSION = "1"
+VERSION = "2"
 
 LANGS = ("en", "ro")
 PREFIX = {"en": "/", "ro": "/ro/"}

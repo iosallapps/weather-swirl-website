@@ -26,7 +26,7 @@ def load(name):
 S = load("site")
 WORDS = load("words").WORDS
 LEGAL = {"en": load("legal_en"), "ro": load("legal_ro")}
-LAYERS = ("rain", "radar", "temperature", "wind")
+LAYERS = ("temperature", "rain", "radar", "wind")
 SHOT_RATIO = (1206, 2622)
 
 
@@ -120,7 +120,7 @@ def header(lang, page):
     w = WORDS[lang]
     home = S.url("home", lang)
     other, name = w["other"]
-    get = f'<a class="get" href="{S.APP_STORE_URL}?pt=127986706&amp;ct={token(page)}&amp;mt=8">{e(w["get"])}</a>' if S.LIVE else ""
+    get = f'<a class="get" href="{S.APP_STORE_URL}?pt=127986706&amp;ct={token(page)}&amp;mt=8">{e(w["get"])}</a>' if S.LIVE else f'<a class="get mid" href="{home}#plans">{e(w["see_plans"])}</a>'
     current = ' aria-current="page"' if page == "support" else ""
     return f"""<header class="top">
 <a class="brand" href="{home}">{picture("icon", (64, 128), "32px", (32, 32), lazy=False).replace(' fetchpriority="high"', "")}<span>Weather Swirl</span></a>
@@ -136,18 +136,20 @@ def header(lang, page):
 
 def footer(lang, page):
     w = WORDS[lang]
+    home = S.url("home", lang)
     other, name = w["other"]
     shop = f'<a href="{S.APP_STORE_URL}?pt=127986706&amp;ct={token(page)}&amp;mt=8">App Store</a>' if S.LIVE else ""
     return f"""<footer class="foot">
 <div class="wrap">
 <p class="foot-warn">{e(w["foot_warn"])}</p>
+<div class="foot-grid">
+<div class="foot-who"><p class="foot-name">Weather Swirl</p><p>{e(w["foot_line"])}</p><p><a href="mailto:{S.CONTACT}">{S.CONTACT}</a></p></div>
 <nav aria-label="{w["foot_label"]}">
-<a href="{S.url("support", lang)}">{w["support"]}</a>
-<a href="{S.url("privacy", lang)}">{w["privacy"]}</a>
-<a href="{S.url("terms", lang)}">{w["terms"]}</a>
-<a href="mailto:{S.CONTACT}">{S.CONTACT}</a>
-<a href="{S.url(page, other)}" lang="{other}" hreflang="{other}">{name}</a>{shop}
+<div><p>{e(w["foot_app"])}</p><a href="{home}#map">{w["nav_map"]}</a><a href="{home}#storms">{w["nav_storms"]}</a><a href="{home}#advice">{w["nav_advice"]}</a><a href="{home}#plans">{e(w["foot_plans"])}</a>{shop}</div>
+<div><p>{e(w["foot_legal"])}</p><a href="{S.url("privacy", lang)}">{w["privacy"]}</a><a href="{S.url("terms", lang)}">{w["terms"]}</a></div>
+<div><p>{e(w["foot_help"])}</p><a href="{S.url("support", lang)}">{e(w["ask_more"])}</a><a href="{S.url(page, other)}" lang="{other}" hreflang="{other}">{name}</a></div>
 </nav>
+</div>
 <p class="foot-small">{w["foot_data"]}</p>
 <p class="foot-small">&copy; 2026 {S.DEVELOPER}. {e(w["foot_mark"])}</p>
 </div>
@@ -177,7 +179,7 @@ def ld(data):
 
 # The home page
 
-def hero(w):
+def hero(lang, w):
     tall = ", ".join(f"/img/storm-tall-{x}.{{k}} {x}w" for x in (640, 860))
     still = (f'<picture><source media="(min-width: 800px)" type="image/avif" srcset="/img/storm-wide-1080.avif" width="1080" height="1500">'
              f'<source media="(min-width: 800px)" type="image/webp" srcset="/img/storm-wide-1080.webp" width="1080" height="1500">'
@@ -188,14 +190,15 @@ def hero(w):
 <div class="hero-words">
 <h1>{e(w["h1"])}</h1>
 <p class="lead">{e(w["hero_lead"])}</p>
-{store(w, "home")}
+<div class="hero-act">{store(w, "home")}<a class="more-link" href="#plans">{e(w["see_plans"])}</a></div>
 </div>
+<div class="hero-phone">{phone([(f"{lang}-map-rain", w["map_alt"].format(layer=w["layers"]["rain"][0].lower()), "data-on")])}</div>
 <div class="time">
 <div class="time-bar" hidden>
 <button type="button" class="play" data-play="{e(w["film_play"])}" data-pause="{e(w["film_pause"])}" aria-label="{e(w["film_play"])}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
 <input type="range" min="0" max="1000" value="0" step="1" aria-label="{e(w["film_label"])}">
 </div>
-<p>{e(w["film_note"])}</p>
+<p>{e(w["film_note"])} <span class="with-phone">{e(w["hero_sample"])}</span></p>
 </div>
 </section>"""
 
@@ -230,17 +233,34 @@ def storm_section(lang, w):
         text = w["grade_from"].format(v=speed) if speed else w["grade_below"].format(v=first)
         rows += (f'<li class="g-{sign.lower()}{" light" if light else ""}">'
                  f'<b aria-hidden="true">{sign}</b><span>{e(name)}</span><small>{e(text)}</small></li>')
-    shot = f"{lang}-storms" if has(f"{lang}-storms") else f"{lang}-map-temperature"
+    # Without its own capture the place stays out: another picture of the map would only repeat the ones above.
+    art = (f'<figure>{phone([(f"{lang}-storms", w["storm_alt"], "data-on")])}<figcaption>{e(w["samples"])}</figcaption></figure>'
+           if has(f"{lang}-storms") else "")
     facts = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in w["storm_facts"])
     return f"""<section class="storms" id="storms">
 <div class="wrap">
 <h2>{e(w["storm_h"])}</h2>
 <p class="lead">{e(w["storm_lead"])}</p>
 <ol class="grades" aria-label="{e(w["grades_label"])}">{rows}</ol>
-<div class="storm-grid">
-<figure>{phone([(shot, w["storm_alt"], "data-on")])}<figcaption>{e(w["samples"])}</figcaption></figure>
+<div class="storm-grid{"" if art else " bare"}">
+{art}
 <div><dl>{facts}</dl><p class="warn">{e(w["storm_warn"])}</p></div>
 </div>
+</div>
+</section>"""
+
+
+def proof(w):
+    names = "".join(f"<li>{e(n)}</li>" for n in w["proof"])
+    return f'<section class="proof"><div class="wrap"><p>{e(w["proof_label"])}</p><ul>{names}</ul></div></section>'
+
+
+def ask_section(lang, w):
+    items = "".join(f"<details><summary>{e(q)}</summary><div><p>{e(a)}</p></div></details>" for q, a in w["ask"])
+    return f"""<section class="ask">
+<div class="wrap ask-grid">
+<div><h2>{e(w["ask_h"])}</h2><p><a href="{S.url("support", lang)}">{e(w["ask_more"])}</a></p></div>
+<div class="faq">{items}</div>
 </div>
 </section>"""
 
@@ -278,20 +298,30 @@ def alerts_section(w):
 
 
 def plan_section(w):
-    return f"""<section class="plans">
+    def cell(value, name):
+        if value is True or value is False:
+            mark = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>' if value else '<i aria-hidden="true"></i>'
+            value = f'{mark}<span class="heard">{e(w["yes" if value else "no"])}</span>'
+        else:
+            value = e(value)
+        return f'<td data-name="{e(name)}">{value}</td>'
+
+    what, free, paid = w["col"]
+    rows = "".join(f'<tr><th scope="row">{e(name)}</th>{cell(a, free)}{cell(b, paid)}</tr>' for name, a, b in w["compare"])
+    steps = "".join(f"<li><b>{e(day)}</b><p>{e(text)}</p></li>" for day, text in w["trial"])
+    return f"""<section class="plans" id="plans">
 <div class="wrap">
 <h2>{e(w["plan_h"])}</h2>
-<div class="plan-grid">
-<div class="free"><h3>{e(w["free_h"])}</h3><ul>{lines(w["free"])}</ul></div>
-<div class="paid"><h3>{e(w["paid_h"])}</h3><ul>{lines(w["paid"])}</ul><p>{e(w["plan_note"])}</p></div>
-</div>
+<p class="lead">{e(w["plan_lead"])}</p>
+<table class="compare"><thead><tr><th scope="col">{e(what)}</th><th scope="col">{e(free)}</th><th scope="col">{e(paid)}</th></tr></thead><tbody>{rows}</tbody></table>
+<div class="trial"><h3>{e(w["trial_h"])}</h3><ol>{steps}</ol><p>{e(w["trial_note"])}</p></div>
 </div>
 </section>"""
 
 
 def trust_section(lang, w):
     rows = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in w["sources"])
-    return f"""<section class="trust">
+    return f"""<section class="trust" id="sources">
 <div class="wrap trust-grid">
 <div><h2>{e(w["trust_h"])}</h2><p>{e(w["trust_p"])}</p><p><a href="{S.url("privacy", lang)}">{e(w["trust_link"])}</a></p></div>
 <dl>{rows}</dl>
@@ -316,8 +346,8 @@ def home(lang):
         app["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": f"{S.SITE}/#site", "name": "Weather Swirl", "url": f"{S.SITE}/", "inLanguage": lang}, app]}
-    main = "\n".join(['<main id="main">', hero(w), map_section(lang, w), storm_section(lang, w), advice_section(lang, w),
-                      alerts_section(w), plan_section(w), trust_section(lang, w), end_section(w), "</main>"])
+    main = "\n".join(['<main id="main">', hero(lang, w), proof(w), map_section(lang, w), storm_section(lang, w), advice_section(lang, w),
+                      alerts_section(w), plan_section(w), trust_section(lang, w), ask_section(lang, w), end_section(w), "</main>"])
     return document(lang, "home", w["home_title"], w["home_desc"], main, ld(data), script=True, body=' class="home"')
 
 
@@ -381,7 +411,7 @@ def sitemap():
 # Checks
 
 FORBIDDEN = [("an em or en dash", r"[\u2014\u2013]|&[mn]dash;"), ("Pro or Premium", r"\bPro\b|(?i:premium)"),
-             ("a price", r"[$€£]\s?\d|\d\s?(?:USD|EUR|RON|lei)\b"), ("a garden", r"(?i)garden|grădin"),
+             ("a price", r"[$€£]\s?\d|\d\s?(?:USD|EUR|RON|lei)\b"), ("a promise about ads", r"(?i)\bno ads\b|fără reclame|nu are reclame|advertising identifier is not|tracking across"), ("a garden", r"(?i)garden|grădin"),
              ("a script or style from elsewhere", r'(?:src|srcset|data-\w+)="(?:https?:)?//|<link rel="(?:stylesheet|preload)" href="http')]
 
 
@@ -393,7 +423,7 @@ def check(files):
         faults += [f"{path}: {name}" for name, pattern in FORBIDDEN if re.search(pattern, text)]
         if not S.LIVE and re.search(r"apps\.apple\.com|apple-itunes-app|app-store-black", text):
             faults.append(f"{path}: a store link while the app is not out")
-        for said in re.findall(r"<(?:li|p|dd)\b[^>]*>(.*?)</(?:li|p|dd)>", text, re.S):
+        for said in re.findall(r"<(?:li|p|dd|th)\b[^>]*>(.*?)</(?:li|p|dd|th)>", text, re.S):
             if re.search(r"(?i)\bradar", said) and not (re.search("United States|Statele Unite", said) and re.search("Germany|Germania", said)):
                 faults.append(f"{path}: radar without its two countries: {re.sub('<[^>]+>', '', said)[:80]}")
         ids = set(re.findall(r'\bid="([^"]+)"', text))
