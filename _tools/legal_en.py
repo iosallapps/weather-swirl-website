@@ -3,7 +3,7 @@
 PRIVACY = """
 <h2>In short</h2>
 <p>Weather Swirl has no account. Your towns, units and alerts are kept on your iPhone.</p>
-<p>To show you the weather, the app has to ask weather and map services about a place. Google Firebase counts how the app is used and where it fails: in Europe only after you say yes, elsewhere until you turn it off. RevenueCat and Apple handle purchases. This page says what each of them receives.</p>
+<p>To show you the weather, the app has to ask weather and map services about a place. Google Firebase counts how the app is used and where it fails: in Europe only after you say yes, elsewhere until you turn it off. Without a plan, the app shows ads from Google. RevenueCat and Apple handle purchases. This page says what each of them receives.</p>
 <h2>Who is responsible</h2>
 <p>Weather Swirl is made and published by <strong>{dev}</strong> ("we"), who is responsible for the personal data described here. Write to <a href="mailto:{mail}">{mail}</a>.</p>
 <h2>Your location</h2>
@@ -13,7 +13,7 @@ PRIVACY = """
 <li><strong>Apple Maps</strong> draws the map. Apple receives the piece of map you look at. In the introduction the map moves to exactly where you are, and Apple also receives your exact position there to tell the name of the street.</li>
 <li><strong>Town search and place names</strong> are answered by Apple too, so Apple receives what you type in the search and the place whose name is needed.</li>
 </ul>
-<p>The app does not save your exact position. The app never sends us your position. The only thing we can see about place is the country or city that Google estimates, described under Firebase below.</p>
+<p>The app does not save your exact position. The app never sends us your position. The only thing we can see about place is the country or city that Google estimates, described under Firebase and ads below.</p>
 <h2>Weather maps</h2>
 <p>The layers on the map and the storm data are loaded straight from public weather services:</p>
 <ul>
@@ -29,9 +29,18 @@ PRIVACY = """
 <p>Firebase adds a random identifier for this copy of the app, your iPhone model, iOS and app version, language, and a country or city that Google estimates from your IP address.</p>
 <h2>Crash reports (Google Firebase Crashlytics)</h2>
 <p>If the app fails, Crashlytics receives the technical details of the failure, your iPhone model, iOS and app version, and an identifier for this copy of the app. We use them only to find and fix faults.</p>
+<h2>Ads (Google AdMob)</h2>
+<p>Without a plan, the app sometimes shows a full-screen ad from Google: after the introduction, and when you open the app, at most one every 5 minutes. Any plan removes the ads, and so does the lifetime purchase.</p>
+<ul>
+<li><strong>What the app does not give Google for ads:</strong> your name, your towns or your exact position.</li>
+<li><strong>What Google’s ad software receives by itself:</strong> your IP address, from which it can estimate roughly where you are, details about your iPhone and the app, which ads you see or tap, and technical reports about how the ads work.</li>
+<li><strong>The advertising identifier</strong> of your iPhone reaches Google only if you allow tracking when Apple’s question appears. If you say no, ads still come, but without that identifier.</li>
+</ul>
+<p>In the European Economic Area, the United Kingdom and Switzerland, Google’s consent form comes before any ad, and your answer decides whether ads may be personalized. To know whether the form is needed, the app asks Google when it opens. Elsewhere ads may be personalized. Google explains <a href="https://policies.google.com/technologies/partner-sites">how it uses data from apps that show its ads</a>.</p>
+<p>You can change your mind at any time: the form is in the app under Settings, <strong>Privacy choices</strong>, where it applies. Tracking is in the iPhone’s Settings app, under Privacy &amp; Security, then Tracking.</p>
 <h2>Your choice about counting and crash reports</h2>
 <ul>
-<li><strong>In the European Economic Area, the United Kingdom and Switzerland</strong> the app asks first. Nothing is sent to Firebase before you say yes.</li>
+<li><strong>In the European Economic Area, the United Kingdom and Switzerland</strong> your answer in Google’s consent form decides. Nothing is sent to Firebase before you say yes.</li>
 <li><strong>Elsewhere</strong> both are on from the start.</li>
 <li><strong>Everywhere</strong> you can change it at any time in the app, under Settings, with the switch <strong>Help make the app better</strong>. One switch covers both.</li>
 </ul>
@@ -39,7 +48,7 @@ PRIVACY = """
 <p>Apple takes the payment. We do not see your name, email address or card. RevenueCat tells the app whether a plan is active. It receives your purchase history in this app and a random identifier. When counting is on, it also receives the random Firebase identifier, so renewals and refunds, which happen outside the app, appear in the same counts.</p>
 <h2>Legal bases (EEA, United Kingdom and Switzerland)</h2>
 <ul>
-<li><strong>Consent</strong> for your location, for counting and for crash reports. You can take it back at any time, without affecting what happened before.</li>
+<li><strong>Consent</strong> for your location, for counting, for crash reports and for ads. You can take it back at any time, without affecting what happened before.</li>
 <li><strong>Contract</strong> for showing you the weather you ask for and for handling purchases.</li>
 <li><strong>Legitimate interest</strong> for answering your emails.</li>
 </ul>
@@ -47,6 +56,7 @@ PRIVACY = """
 <ul>
 <li>Apple: <a href="https://www.apple.com/legal/privacy/">privacy policy</a></li>
 <li>Google Firebase: <a href="https://firebase.google.com/support/privacy">privacy information</a> and <a href="https://policies.google.com/privacy">privacy policy</a></li>
+<li>Google AdMob: <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a></li>
 <li>RevenueCat: <a href="https://www.revenuecat.com/privacy">privacy policy</a></li>
 <li>Deutscher Wetterdienst: <a href="https://www.dwd.de">dwd.de</a></li>
 <li>NOAA and the National Hurricane Center: <a href="https://www.noaa.gov">noaa.gov</a></li>
@@ -57,6 +67,7 @@ PRIVACY = """
 <li>On your iPhone: until you delete it or the app.</li>
 <li>Firebase Analytics: 14 months.</li>
 <li>Crash reports: 90 days.</li>
+<li>Ad data: Google decides, as described in its <a href="https://policies.google.com/technologies/retention">retention rules</a>.</li>
 <li>RevenueCat: as long as needed for your purchase and for accounting rules.</li>
 <li>Emails to us: as long as needed to answer you.</li>
 </ul>
@@ -66,6 +77,7 @@ PRIVACY = """
 <p>The app is not aimed at children under 13, or under 16 where the law sets that age, and we do not knowingly collect their data.</p>
 <h2>Your rights</h2>
 <p>Depending on where you live, you can ask what data is held about you, get a copy, have it corrected or deleted, limit or object to its use, and take back your consent. Using these rights costs you nothing.</p>
+<p>In some places, such as certain states of the USA, passing data to Google for personalized ads can count as selling or sharing it. You can refuse it: say no to tracking, or write to us.</p>
 <p>There is no account, so we cannot find you by name in Firebase or RevenueCat. Write to <a href="mailto:{mail}">{mail}</a> and we will tell you what can be found and help you. In the EEA and the United Kingdom you can also complain to your data protection authority.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top changes too, and new uses of data are described here.</p>
@@ -89,7 +101,7 @@ TERMS = """
 <h2>What you may do</h2>
 <p>You may use the app for yourself on Apple devices you own or control, under these terms and Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard license agreement</a>. Where the two differ, these terms apply as far as the law allows. Do not copy, resell or take the app apart, do not get around the plans, and do not pull data out of it automatically.</p>
 <h2>Free use and plans</h2>
-<p>The app can be used without paying. A plan adds more towns and alerts, advice for the week ahead, more activities, the map up to 5 days ahead, your own limits and more widgets. The app shows what is included and the price before you buy.</p>
+<p>The app can be used without paying, and then it shows ads. A plan removes the ads and adds more towns and alerts, advice for the week ahead, more activities, the map up to 5 days ahead, your own limits and more widgets. The app shows what is included and the price before you buy.</p>
 <ul>
 <li><strong>Weekly, monthly and yearly subscriptions</strong> renew by themselves until you cancel. Your Apple Account is charged within 24 hours before each new period.</li>
 <li><strong>Lifetime</strong> is one payment, not a subscription. It keeps the plan’s features open for as long as the app is offered.</li>

@@ -411,7 +411,7 @@ def sitemap():
 # Checks
 
 FORBIDDEN = [("an em or en dash", r"[\u2014\u2013]|&[mn]dash;"), ("Pro or Premium", r"\bPro\b|(?i:premium)"),
-             ("a price", r"[$€£]\s?\d|\d\s?(?:USD|EUR|RON|lei)\b"), ("a promise about ads", r"(?i)\bno ads\b|fără reclame|nu are reclame|advertising identifier is not|tracking across"), ("a garden", r"(?i)garden|grădin"),
+             ("a price", r"[$€£]\s?\d|\d\s?(?:USD|EUR|RON|lei)\b"), ("a promise about ads", r"(?i)\bno ads\b|fără reclame|nu are reclame|tracking across"), ("a garden", r"(?i)garden|grădin"),
              ("a script or style from elsewhere", r'(?:src|srcset|data-\w+)="(?:https?:)?//|<link rel="(?:stylesheet|preload)" href="http')]
 
 
@@ -420,7 +420,9 @@ def check(files):
     for path, text in files.items():
         if not path.endswith(".html"):
             continue
-        faults += [f"{path}: {name}" for name, pattern in FORBIDDEN if re.search(pattern, text)]
+        # "No ads" may stand in one place: the row of the table that says only a plan gives it.
+        plain = re.sub(r'<tr><th scope="row">(?:No ads|Fără reclame)</th><td[^>]*><i ', "", text)
+        faults += [f"{path}: {name}" for name, pattern in FORBIDDEN if re.search(pattern, plain)]
         if not S.LIVE and re.search(r"apps\.apple\.com|apple-itunes-app|app-store-black", text):
             faults.append(f"{path}: a store link while the app is not out")
         for said in re.findall(r"<(?:li|p|dd|th)\b[^>]*>(.*?)</(?:li|p|dd|th)>", text, re.S):

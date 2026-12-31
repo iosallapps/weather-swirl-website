@@ -80,6 +80,7 @@ WORDS = {
             ("Frost, wind and rain advice", "Today and tonight", "The whole week"),
             ("Good hours outside", "Running", "Every activity"),
             ("When to dry laundry outside", False, True),
+            ("No ads", False, True),
             ("Towns", "Where you are, plus one", "As many as you like"),
             ("Alerts", "1, the one you choose", "All, with your own limits"),
             ("Widgets", "Small, with the weather now", "Bigger ones and the Lock Screen"),
@@ -96,7 +97,7 @@ WORDS = {
         "ask": [
             ("My iPhone already has a weather app. Why this one?", "The forecast comes from Apple Weather here too. Weather Swirl adds what to do with it: what to protect from frost, when it is good to go out, when to take the umbrella. And it puts tropical storms, with their track, on the same map."),
             ("Does it work in my country?", "The forecast, the map and the advice work wherever Apple Weather has data. Live radar exists only in the United States and Germany. Official alerts depend on your country, and the app tells you where they are missing."),
-            ("What happens if I do not take a plan?", "The app stays free, with everything in the Free column."),
+            ("What happens if I do not take a plan?", "The app stays free, with everything in the Free column. From time to time it shows an ad. Any plan removes the ads."),
             ("How do I cancel?", "In the app, from Settings, or from the subscriptions of your Apple Account. Apple handles the payment and we never see your card."),
             ("Does it warn me about hurricanes?", "No. It shows tropical storms, but it does not send storm alerts. In danger, follow the official warnings where you live."),
         ],
@@ -149,7 +150,7 @@ WORDS = {
                 "In the app, open <strong>Settings</strong> and tap <strong>Change or cancel it</strong> under <strong>Your plan</strong>. Or open the iPhone’s Settings app, tap your name, then Subscriptions.",
                 "Cancel at least 24 hours before the end of the period or of the free trial to avoid the next charge. Apple handles payments, so ask for refunds at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>."]),
             ("counting", "How do I stop the app from counting how I use it?", [
-                "Open <strong>Settings</strong> in the app and turn off <strong>Help make the app better</strong>. In the European Economic Area, the United Kingdom and Switzerland it is off until you say yes. More in the <a href=\"/privacy.html\">Privacy Policy</a>."]),
+                "Open <strong>Settings</strong> in the app and turn off <strong>Help make the app better</strong>. In the European Economic Area, the United Kingdom and Switzerland it is off until you say yes in Google’s consent form. You can change that answer under <strong>Privacy choices</strong>. More in the <a href=\"/privacy.html\">Privacy Policy</a>."]),
         ],
         "lost_h": "This page blew away.",
         "lost_p": "The address may be old or mistyped.",
@@ -235,6 +236,7 @@ WORDS = {
             ("Sfaturi pentru îngheț, vânt și ploaie", "Azi și la noapte", "Toată săptămâna"),
             ("Orele bune de ieșit", "Alergare", "Toate activitățile"),
             ("Când poți întinde rufele afară", False, True),
+            ("Fără reclame", False, True),
             ("Localități", "Unde ești, plus încă una", "Oricâte vrei"),
             ("Alerte", "Una, la alegerea ta", "Toate, cu limitele tale"),
             ("Widgeturi", "Mic, cu vremea de acum", "Mai mari și pe ecranul blocat"),
@@ -251,7 +253,7 @@ WORDS = {
         "ask": [
             ("iPhone-ul are deja o aplicație meteo. De ce aș lua-o pe asta?", "Și aici prognoza vine de la Apple Weather. Weather Swirl adaugă ce ai de făcut cu ea: ce protejezi de îngheț, când e bine să ieși, când iei umbrela. În plus, vezi furtunile tropicale, cu traseul lor, pe aceeași hartă."),
             ("Merge și în România?", "Da. Prognoza, harta și sfaturile merg și în România. Radar în direct există doar în Statele Unite și Germania. Alertele oficiale depind de țară, iar aplicația îți spune unde lipsesc."),
-            ("Ce se întâmplă dacă nu iau abonament?", "Aplicația rămâne gratuită, cu tot ce vezi în coloana Gratuit."),
+            ("Ce se întâmplă dacă nu iau abonament?", "Aplicația rămâne gratuită, cu tot ce vezi în coloana Gratuit. Din când în când arată o reclamă. Orice abonament scoate reclamele."),
             ("Cum anulez?", "Din Setările aplicației sau din abonamentele contului tău Apple. Plata trece prin Apple, iar noi nu îți vedem niciodată cardul."),
             ("Mă avertizează când vine un uragan?", "Nu. Îți arată furtunile tropicale, dar nu trimite alerte de furtună. În caz de pericol, urmează avertizările oficiale din zona ta."),
         ],
@@ -304,7 +306,7 @@ WORDS = {
                 "În aplicație, deschide <strong>Setări</strong> și apasă <strong>Îl schimbi sau îl anulezi</strong>, la <strong>Abonamentul tău</strong>. Sau deschide Configurări pe iPhone, apasă pe numele tău, apoi Abonamente.",
                 "Anulează cu cel puțin 24 de ore înainte de sfârșitul perioadei plătite sau gratuite, ca să nu plătești mai departe. Plățile trec prin Apple, așa că rambursările se cer la <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>."]),
             ("counting", "Cum opresc numărarea folosirii?", [
-                "Deschide <strong>Setări</strong> în aplicație și oprește <strong>Ajută la îmbunătățirea aplicației</strong>. În Spațiul Economic European, Regatul Unit și Elveția e oprită până spui da. Mai multe în <a href=\"/ro/privacy.html\">politica de confidențialitate</a>."]),
+                "Deschide <strong>Setări</strong> în aplicație și oprește <strong>Ajută la îmbunătățirea aplicației</strong>. În Spațiul Economic European, Regatul Unit și Elveția e oprită până spui da în formularul de consimțământ al Google. Răspunsul îl schimbi la <strong>Opțiuni de confidențialitate</strong>. Mai multe în <a href=\"/ro/privacy.html\">politica de confidențialitate</a>."]),
         ],
         "og_alt": "Un uragan văzut din spațiu, lângă cuvintele: Vezi vremea înainte să ajungă la tine.",
     },
