@@ -25,8 +25,11 @@ PRIVACY = """
 <h2>Ce rămâne pe iPhone</h2>
 <p>Localitățile, unitățile, alertele alese, ultima prognoză și textele widgeturilor sunt păstrate pe iPhone. Tot acolo sunt calculate sfaturile și alertele. Dacă ștergi aplicația, dispar de pe telefon. Pot rămâne în copiile de siguranță făcute de tine.</p>
 <h2>Cum numărăm folosirea aplicației (Google Firebase Analytics)</h2>
-<p>Ca să vedem ce merge și ce nu, aplicația poate număra ce ecrane și ce pași sunt folosiți, dacă locația și notificările au fost permise și când sunt arătate, cumpărate sau refuzate abonamentele. Mai notează dacă folosești versiunea gratuită, o perioadă de probă, un abonament sau dacă ai avut unul. Nu conține niciodată numele, localitățile sau poziția ta, nici ceva scris de tine.</p>
+<p>Ca să vedem ce merge și ce nu, aplicația poate număra ce ecrane și ce pași sunt folosiți, dacă locația, notificările și urmărirea au fost permise și când sunt arătate, cumpărate sau refuzate abonamentele și la ce preț. Mai notează dacă folosești versiunea gratuită, o perioadă de probă, un abonament sau dacă ai avut unul. Nu conține niciodată numele, localitățile sau poziția ta, nici ceva scris de tine.</p>
 <p>Firebase adaugă un identificator la întâmplare pentru această copie a aplicației, modelul de iPhone, versiunea de iOS și a aplicației, limba și o țară sau un oraș estimate de Google din adresa IP.</p>
+<h2>Cum arată prima pagină cu abonamente (Google Firebase Remote Config)</h2>
+<p>Când numărarea e pornită, aplicația întreabă Firebase și cum să arate pagina cu abonamente de la sfârșitul introducerii: cum sunt prezentate abonamentele, care e ales la început și dacă pagina poate fi închisă fără să alegi ceva. Prețurile nu se schimbă de aici.</p>
+<p>Odată cu întrebarea, Firebase primește un identificator pentru această copie a aplicației, versiunea aplicației și de iOS, limba, țara și fusul orar setate pe iPhone, când ai deschis prima dată aplicația și dacă folosești versiunea gratuită, o perioadă de probă sau un abonament. Când numărarea e oprită, aplicația nu întreabă și folosește setările cu care a venit.</p>
 <h2>Rapoartele de erori (Google Firebase Crashlytics)</h2>
 <p>Dacă aplicația dă o eroare, Crashlytics primește detaliile tehnice ale erorii, modelul de iPhone, versiunea de iOS și a aplicației și un identificator pentru această copie a aplicației. Le folosim doar ca să găsim și să reparăm defecte.</p>
 <h2>Reclamele (Google AdMob)</h2>
@@ -38,17 +41,17 @@ PRIVACY = """
 </ul>
 <p>În Spațiul Economic European, Regatul Unit și Elveția, formularul de consimțământ al Google apare înainte de orice reclamă, iar răspunsul tău hotărăște dacă reclamele pot fi personalizate. Ca să știe dacă formularul e necesar, aplicația întreabă Google când o deschizi. În restul lumii reclamele pot fi personalizate. Google explică <a href="https://policies.google.com/technologies/partner-sites?hl=ro">cum folosește datele din aplicațiile care îi arată reclamele</a>.</p>
 <p>Te poți răzgândi oricând: acolo unde se aplică, formularul e în aplicație, la Setări, <strong>Opțiuni de confidențialitate</strong>. Urmărirea o schimbi din Configurări pe iPhone, la Intimitate și securitate, apoi Urmărire.</p>
-<h2>Alegerea ta despre numărare și rapoarte</h2>
+<h2>Alegerea ta despre numărare, rapoarte și pagina cu abonamente</h2>
 <ul>
 <li><strong>În Spațiul Economic European, Regatul Unit și Elveția</strong> hotărăște răspunsul tău din formularul de consimțământ al Google. Nimic nu ajunge la Firebase înainte să spui da.</li>
-<li><strong>În restul lumii</strong> amândouă sunt pornite de la început.</li>
-<li><strong>Oriunde ai fi</strong>, poți schimba oricând alegerea din aplicație, la Setări, cu butonul <strong>Ajută la îmbunătățirea aplicației</strong>. Un singur buton le acoperă pe amândouă.</li>
+<li><strong>În restul lumii</strong> toate trei sunt pornite de la început.</li>
+<li><strong>Oriunde ai fi</strong>, poți schimba oricând alegerea din aplicație, la Setări, cu butonul <strong>Ajută la îmbunătățirea aplicației</strong>. Un singur buton le acoperă pe toate trei.</li>
 </ul>
 <h2>Achizițiile (Apple și RevenueCat)</h2>
-<p>Plata o încasează Apple. Noi nu vedem numele, adresa de email sau cardul tău. RevenueCat îi spune aplicației dacă ai un abonament activ. Primește istoricul achizițiilor din această aplicație și un identificator la întâmplare. Când numărarea e pornită, primește și identificatorul de la Firebase, ca reînnoirile și rambursările, care au loc în afara aplicației, să apară în aceleași cifre.</p>
+<p>Plata o încasează Apple. Noi nu vedem numele, adresa de email sau cardul tău. RevenueCat îi spune aplicației dacă ai un abonament activ. Primește istoricul achizițiilor din această aplicație, un identificator la întâmplare, modelul de iPhone, versiunea de iOS și a aplicației, limba și țara din App Store. Când numărarea e pornită, primește și identificatorul de la Firebase, ca reînnoirile și rambursările, care au loc în afara aplicației, să apară în aceleași cifre.</p>
 <h2>Temeiuri legale (SEE, Regatul Unit și Elveția)</h2>
 <ul>
-<li><strong>Consimțământul</strong> pentru locație, pentru numărare, pentru rapoartele de erori și pentru reclame. Îl poți retrage oricând, fără efect asupra a ceea ce s-a făcut înainte.</li>
+<li><strong>Consimțământul</strong> pentru locație, pentru numărare, pentru rapoartele de erori, pentru setările paginii cu abonamente și pentru reclame. Îl poți retrage oricând, fără efect asupra a ceea ce s-a făcut înainte.</li>
 <li><strong>Contractul</strong> pentru vremea pe care o ceri și pentru achiziții.</li>
 <li><strong>Interesul legitim</strong> pentru a răspunde la emailurile tale.</li>
 </ul>

@@ -9,8 +9,8 @@ APP_ID = "6853727371"
 APP_STORE_URL = f"https://apps.apple.com/app/id{APP_ID}"
 CONTACT = "iosallapps@gmail.com"
 DEVELOPER = "Darius Cirjan"
-UPDATED = {"en": "31 December 2026", "ro": "31 decembrie 2026"}
-LASTMOD = "2026-12-31"
+UPDATED = {"en": "1 January 2027", "ro": "1 ianuarie 2027"}
+LASTMOD = "2027-01-01"
 VERSION = "3"
 
 LANGS = ("en", "ro")

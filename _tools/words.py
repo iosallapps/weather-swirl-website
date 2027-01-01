@@ -29,7 +29,7 @@ WORDS = {
             "temperature": ("Temperature", "How warm or cold it gets, and when that changes.", "Cold", "Hot"),
             "wind": ("Wind", "How strong it blows and which way it is heading.", "Calm", "Storm"),
         },
-        "map_more": "Pressure is there too, everywhere, and clouds seen from space over the Americas.",
+        "map_more": "Pressure is there too, everywhere, and clouds seen from space over most of the United States, Mexico and the northern Caribbean.",
         "map_alt": "The map in Weather Swirl over Florida, showing {layer}, with the track of an example storm.",
         "sample": "Example data: this storm did not happen.",
         "samples": "Example data: these storms did not happen.",
@@ -59,10 +59,10 @@ WORDS = {
         "alerts_h": "A notification only when there is something to do.",
         "alerts_lead": "Pick what matters to you: rain, frost, wind or the best hours outside. Your iPhone works it out from its last forecast, so open the app now and then.",
         "alerts": [
-            ("7:00 AM", "In the morning, before you leave", "Umbrella day", "Rain from 8 AM. Take the umbrella."),
-            ("12:00 PM", "Three hours ahead", "Strong wind", "Strong gusts from 3 PM."),
-            ("7:00 PM", "In the evening, while you can still act", "Frost tonight", "Down to freezing after midnight."),
-            ("8:00 PM", "The evening before", "Best hours outside tomorrow", "Tomorrow is dry until noon."),
+            ("7:00 AM", "In the morning, before you leave", "Take the umbrella", "Rain likely around 8 AM, 80% chance."),
+            ("12:00 PM", "Three hours ahead", "Strong wind from 3 PM", "Gusts up to 42 mph. Tie down or bring in what can fly away."),
+            ("7:00 PM", "In the evening, while you can still act", "Frost tonight", "Lowest 27°, around 3 AM. Cover the plants."),
+            ("8:00 PM", "The evening before", "Best hours outside tomorrow", "8 AM to 12 PM: dry, with little wind."),
         ],
         "see_plans": "See what is free",
         "hero_sample": "On the iPhone: example data.",
@@ -137,7 +137,7 @@ WORDS = {
             ("storm-alerts", "Does the app warn me when a hurricane is coming?", [
                 "No. It shows tropical storms, with their track and their distance from you, but it does not send storm alerts. An alert worked out on a phone that may be asleep is not something to rely on in danger. Follow the official warnings where you live."]),
             ("radar", "Why do I not see the radar?", [
-                "Live radar exists only for the United States and Germany, because that is where the weather services share it. Elsewhere the Radar button does not appear and the Rain layer shows the forecast instead."]),
+                "Live radar exists only for the United States and Germany, because that is where the weather services share it. Near their borders the button can appear too, but the picture may be incomplete. Farther away there is no Radar button, and the Rain layer shows the forecast instead."]),
             ("official", "Why are there no official alerts for my town?", [
                 "Official alerts come through Apple Weather, which does not have them for every country. Where they are missing, the app says so. Follow your local weather service."]),
             ("place", "The app shows the wrong place. What can I do?", [
@@ -185,7 +185,7 @@ WORDS = {
             "temperature": ("Temperatură", "Cât de cald sau de frig se face și când se schimbă.", "Frig", "Cald"),
             "wind": ("Vânt", "Cât de tare bate și încotro.", "Calm", "Furtună"),
         },
-        "map_more": "Mai găsești presiunea, peste tot, și norii văzuți din satelit deasupra Americilor. Radar în direct există doar pentru Statele Unite și Germania.",
+        "map_more": "Mai găsești presiunea, peste tot, și norii văzuți din satelit deasupra celei mai mari părți a Statelor Unite, a Mexicului și a nordului Caraibelor. Radar în direct există doar pentru Statele Unite și Germania.",
         "map_alt": "Harta din Weather Swirl deasupra Floridei, cu stratul {layer} și traseul unei furtuni de exemplu.",
         "sample": "Date de exemplu: furtuna aceasta nu a existat.",
         "samples": "Date de exemplu: furtuna aceasta nu a existat.",
@@ -215,10 +215,10 @@ WORDS = {
         "alerts_h": "O notificare doar când ai ceva de făcut.",
         "alerts_lead": "Alegi ce contează pentru tine: ploaia, înghețul, vântul sau cele mai bune ore afară. iPhone-ul calculează totul din ultima prognoză primită, așa că deschide aplicația din când în când.",
         "alerts": [
-            ("7:00", "Dimineața, înainte să pleci", "Zi de luat umbrela", "Plouă de la 8:00. Ia umbrela."),
-            ("12:00", "Cu trei ore înainte", "Vânt puternic", "Rafale puternice de la 15:00."),
-            ("19:00", "Seara, cât mai ai timp să faci ceva", "Îngheț la noapte", "După miezul nopții îngheață."),
-            ("20:00", "Cu o seară înainte", "Cele mai bune ore de ieșit mâine", "Mâine nu plouă până la prânz."),
+            ("7:00", "Dimineața, înainte să pleci", "Ia umbrela", "Ploaie probabilă în jur de 8:00, șanse de 80 %."),
+            ("12:00", "Cu trei ore înainte", "Vânt puternic de la 15:00", "Rafale de până la 68 km/h. Leagă sau adu înăuntru ce poate zbura."),
+            ("19:00", "Seara, cât mai ai timp să faci ceva", "Îngheț la noapte", "Minim -3°, în jur de 3:00. Acoperă plantele."),
+            ("20:00", "Cu o seară înainte", "Cele mai bune ore de ieșit mâine", "De la 8:00 la 12:00: fără ploaie și cu vânt slab."),
         ],
         "see_plans": "Vezi ce e gratuit",
         "hero_sample": "Pe iPhone: date de exemplu.",
@@ -293,7 +293,7 @@ WORDS = {
             ("storm-alerts", "Mă avertizează aplicația când vine un uragan?", [
                 "Nu. Îți arată furtunile tropicale, cu traseul și distanța până la tine, dar nu trimite alerte de furtună. Nu te poți baza, când e pericol, pe o alertă calculată de un telefon care poate fi în repaus. Urmează avertizările oficiale din zona ta."]),
             ("radar", "De ce nu văd radarul?", [
-                "Radar în direct există doar pentru Statele Unite și Germania, fiindcă doar de acolo îl primim de la serviciile meteo. În rest, butonul Radar nu apare, iar stratul Ploaie îți arată prognoza."]),
+                "Radar în direct există doar pentru Statele Unite și Germania, fiindcă doar de acolo îl primim de la serviciile meteo. Aproape de granițele lor butonul poate apărea, dar imaginea poate fi incompletă. Mai departe butonul Radar nu apare, iar stratul Ploaie îți arată prognoza."]),
             ("official", "De ce nu există alerte oficiale pentru localitatea mea?", [
                 "Alertele oficiale vin prin Apple Weather, care nu le are pentru toate țările. Unde lipsesc, aplicația îți spune asta. Urmărește serviciul meteo local."]),
             ("place", "Aplicația arată alt loc. Ce pot face?", [
